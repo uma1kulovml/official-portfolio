@@ -76,12 +76,19 @@ const About = () => {
             
             <div className="about-info">
               <motion.div className="info-card" variants={itemVariants}>
-                <h3 className="info-title">Образование</h3>
+                <h3 className="info-title">ОБРАЗОВАНИЕ</h3>
                 <div className="info-item">
-                  <div className="info-year">2024</div>
+                  <div className="info-year">2016-2025</div>
                   <div className="info-details">
-                    <div className="info-name">Frontend Development</div>
-                    <div className="info-type">Самообразование и курсы</div>
+                    <div className="info-name">A.Tagaev #18 school</div>
+                    <div className="info-type">School</div>
+                  </div>
+                </div>
+                <div className="info-item">
+                  <div className="info-year">2025-2026</div>
+                  <div className="info-details">
+                    <div className="info-name">OKURMEN IT</div>
+                    <div className="info-type">Okurmen, Kyrgyzstan</div>
                   </div>
                 </div>
               </motion.div>

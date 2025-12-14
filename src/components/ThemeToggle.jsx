@@ -7,11 +7,32 @@ const ThemeToggle = () => {
   const { seasonTheme, darkMode, animationsEnabled, toggleSeasonTheme, toggleDarkMode } = useTheme()
   const [showTooltip, setShowTooltip] = useState(false)
 
-  const seasonIcons = {
-    none: '🌙',
-    winter: '❄️',
-    autumn: '🍂',
-    summer: '🌧️'
+  const SeasonIcon = ({ theme }) => {
+    const icons = {
+      none: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      ),
+      winter: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2v20M6 6l6-4 6 4M6 18l6 4 6-4M6 12h12"></path>
+        </svg>
+      ),
+      autumn: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path>
+          <path d="M12 6v6l4 2"></path>
+        </svg>
+      ),
+      summer: (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      )
+    }
+    return icons[theme] || icons.none
   }
 
   const seasonNames = {
@@ -34,7 +55,7 @@ const ThemeToggle = () => {
           whileTap={{ scale: 0.9 }}
           title={seasonNames[seasonTheme]}
         >
-          <span className="theme-icon">{seasonIcons[seasonTheme]}</span>
+          <span className="theme-icon"><SeasonIcon theme={seasonTheme} /></span>
           <AnimatePresence>
             {showTooltip && (
               <motion.div
@@ -62,7 +83,16 @@ const ThemeToggle = () => {
             animate={{ rotate: darkMode ? 0 : 180 }}
             transition={{ duration: 0.3 }}
           >
-            {darkMode ? '🌙' : '☀️'}
+            {darkMode ? (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            )}
           </motion.span>
         </motion.button>
       </div>
@@ -119,6 +149,8 @@ const SeasonalEffects = ({ seasonTheme, animationsEnabled }) => {
             duration: 8 + Math.random() * 7,
             delay: Math.random() * 2,
             rotation: Math.random() * 360,
+            rotationSpeed: 0.5 + Math.random() * 1.5,
+            horizontalDrift: -10 + Math.random() * 20,
             createdAt: Date.now()
           }
           return [...prev, newParticle]
@@ -198,7 +230,9 @@ const SeasonalEffects = ({ seasonTheme, animationsEnabled }) => {
             left: `${particle.left}%`,
             animationDuration: `${particle.duration}s`,
             animationDelay: `${particle.delay}s`,
-            transform: `rotate(${particle.rotation}deg)`
+            transform: `rotate(${particle.rotation}deg)`,
+            animationName: 'leafFall',
+            animationTimingFunction: 'ease-in-out'
           }}
         />
       ))}

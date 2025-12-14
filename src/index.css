@@ -104,13 +104,15 @@ body {
 /* Leaves */
 .leaf {
   position: absolute;
-  width: 20px;
-  height: 20px;
-  background: linear-gradient(135deg, #8B4513 0%, #FF8C00 50%, #FFD700 100%);
-  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  width: 25px;
+  height: 25px;
+  background: linear-gradient(135deg, #8B4513 0%, #CD853F 25%, #D2691E 50%, #FF8C00 75%, #FFA500 100%);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
   animation: leafFall linear infinite;
   will-change: transform;
-  opacity: 0.8;
+  opacity: 0.85;
+  filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
+  border-radius: 0 100% 0 100%;
 }
 
 @keyframes leafFall {
@@ -122,11 +124,13 @@ body {
 /* Rain */
 .raindrop {
   position: absolute;
-  width: 2px;
-  height: 20px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+  width: 1.5px;
+  height: 25px;
+  background: linear-gradient(to bottom, rgba(173, 216, 230, 0.9) 0%, rgba(135, 206, 250, 0.7) 50%, rgba(176, 224, 230, 0.5) 100%);
   animation: rainFall linear infinite;
   will-change: transform;
+  border-radius: 0 0 2px 2px;
+  box-shadow: 0 0 2px rgba(135, 206, 250, 0.5);
 }
 
 @keyframes rainFall {
@@ -168,15 +172,18 @@ body {
 
 /* Seasonal Theme Backgrounds */
 body.winter {
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e3c72 100%);
+  background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 30%, #E0F6FF 50%, #B0E0E6 70%, #87CEEB 100%);
+  background-attachment: fixed;
 }
 
 body.autumn {
-  background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #CD853F 100%);
+  background: linear-gradient(180deg, #FFA07A 0%, #FF8C69 20%, #CD853F 40%, #D2691E 60%, #8B4513 80%, #654321 100%);
+  background-attachment: fixed;
 }
 
 body.summer {
-  background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
+  background: linear-gradient(180deg, #4A90E2 0%, #5BA3F5 25%, #6BB6FF 50%, #5BA3F5 75%, #4A90E2 100%);
+  background-attachment: fixed;
 }
 
 /* Smooth performance */

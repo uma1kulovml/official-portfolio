@@ -144,7 +144,7 @@ const Hero = () => {
               transform: `perspective(1000px) rotateY(${mousePosition.x * 0.05}deg) rotateX(${-mousePosition.y * 0.05}deg) translateZ(0)`
             }}
             animate={{
-              y: [0, -10, 0],
+              y: [0, -6, 0],
             }}
             transition={{
               duration: 4,
@@ -160,7 +160,7 @@ const Hero = () => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.2, delay: 0.6 }}
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ scale: 1.02 }}
                 onError={() => setImageError(true)}
               />
             ) : null}

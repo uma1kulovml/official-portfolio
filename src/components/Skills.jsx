@@ -16,6 +16,11 @@ const skills = [
   { name: 'Figma', level: 88, icon: '🎭' },
   { name: 'CSS Animations', level: 92, icon: '🌟' },
   { name: 'Tailwind CSS', level: 90, icon: '💨' },
+  { name: 'Adobe Photoshop', level: 85, icon: '🖼️' },
+  { name: 'Blender', level: 80, icon: '🎬' },
+  { name: 'PowerPoint', level: 88, icon: '📊' },
+  { name: 'Canva', level: 90, icon: '🎨' },
+  { name: 'PicsArt', level: 82, icon: '📸' },
 ]
 
 const Skills = () => {
@@ -94,4 +99,5 @@ const Skills = () => {
 }
 
 export default Skills
+
 

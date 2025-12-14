@@ -13,10 +13,10 @@ const projects = [
   },
   {
     title: 'Eles Pictures',
-    description: 'Веб-приложение для работы с изображениями',
-    tech: ['React', 'Redux', 'TypeScript', 'Tailwind CSS', 'Axios'],
+    description: 'Креативдик кино студиясынын веб-сайты. Визуалдык окуяларды, дизайн жана цифралык тажрыйбаларды адистештирген заманбап креативдик студия. 3D анимация, бренд дизайны, визуалдык эффекттер жана кыймыл графикасы менен иштейт. Сайт HTML, CSS жана JavaScript менен жасалган.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
     year: '2024-2025',
-    link: '#'
+    link: 'https://eles-pictures.vercel.app/'
   }
 ]
 
@@ -105,4 +105,5 @@ const Projects = () => {
 }
 
 export default Projects
+
 
